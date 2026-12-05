@@ -1,0 +1,9 @@
+# Variável do frontend React (lida em runtime pelo entrypoint do container)
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: frontend-config
+  namespace: app
+data:
+  # Endereço da API visto pelo NAVEGADOR (via Ingress), não pelo cluster
+  VITE_API_URL: http://localhost

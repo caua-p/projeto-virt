@@ -1,0 +1,49 @@
+# Teste local antes do Kubernetes: docker compose up --build
+# Frontend: http://localhost:3000   Backend: http://localhost:5000/api/mensagens
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "5000:5000"
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_USER: postgres
+      DB_PASSWORD: postgres
+      DB_NAME: mensagensdb
+      API_HOST: 0.0.0.0
+      API_PORT: 5000
+    depends_on:
+      - db
+    networks:
+      - appnet
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:80"
+    environment:
+      # Quem chama a API é o navegador, então usa o endereço publicado no host
+      VITE_API_URL: http://localhost:5000
+    depends_on:
+      - backend
+    networks:
+      - appnet
+
+  db:
+    image: postgres:15
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: mensagensdb
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks:
+      - appnet
+
+volumes:
+  pgdata:
+
+networks:
+  appnet:
