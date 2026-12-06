@@ -48,7 +48,6 @@ docker compose up --build
 docker compose down
 ```
 
-> &#91;image: image.png\]
 
 ## 1. Build e push das imagens (Docker Hub, repositório público)
 
@@ -61,8 +60,6 @@ docker build -t cauazera/k8s-frontend:1.0 ./frontend
 docker push cauazera/k8s-backend:1.0
 docker push cauazera/k8s-frontend:1.0
 ```
-
-> &#91;image: image.png\]
 
 ## 2. Criar o cluster Kind e instalar o Ingress NGINX
 
@@ -111,7 +108,6 @@ kubectl get pvc -n database
 kubectl get ingress -n app
 ```
 
-> &#91;image: image.png\]
 
 ## Endereço de acesso
 
@@ -120,9 +116,6 @@ kubectl get ingress -n app
 | Frontend | http://localhost/ |
 | API | http://localhost/api/mensagens |
 
-&#91;image: image.png\]
-
-&#91;image: image.png\]
 
 Teste rápido da API:
 
@@ -132,7 +125,6 @@ curl -X POST http://localhost/api/mensagens -H "Content-Type: application/json" 
 curl http://localhost/api/mensagens
 ```
 
-&#91;image: image.png\]
 
 ## Testes de persistência e alta disponibilidade
 
