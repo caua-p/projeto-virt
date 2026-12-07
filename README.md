@@ -11,7 +11,7 @@ Fazer o deploy completo de uma aplicação fullstack em um cluster Kubernetes (K
 ## Arquitetura
 
 ```text
- Navegador ──► http://localhost
+ Navegador ──► http://caua.com.br
                     │
           ┌─────────▼──────────┐
           │  Ingress NGINX     │  (namespace ingress-nginx)
