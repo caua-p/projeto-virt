@@ -8,7 +8,6 @@ spec:
   rules:
     - http:
         paths:
-          # O Flask já expõe as rotas com prefixo /api, então não precisa de rewrite
           - path: /api
             pathType: Prefix
             backend:
